@@ -12,7 +12,7 @@ const rootDir = path.resolve(__dirname, "..");
 dotenv.config({ path: path.join(rootDir, ".env"), quiet: true });
 dotenv.config({ path: path.join(rootDir, ".env.local"), override: true, quiet: true });
 
-const AA_URL = "https://artificialanalysis.ai/api/v2/data/llms/models";
+const AA_URL = "https://artificialanalysis.ai/api/v2/language/models";
 const AA_MODELS_PAGE_URL = "https://artificialanalysis.ai/models";
 const DEFAULT_OUTPUT_PATH = path.join(rootDir, "public", "data", "models.json");
 const rawCachePath = path.join(rootDir, ".cache", "artificial-analysis-llms.json");
@@ -49,7 +49,7 @@ async function main() {
   const payload = {
     generatedAt: new Date().toISOString(),
     artificialAnalysis: {
-      endpoint: AA_URL,
+      endpoint: artificialAnalysis.endpoint ?? AA_URL,
       fetchedAt: artificialAnalysis.fetchedAt,
       source: artificialAnalysis.source,
       warning: artificialAnalysis.warning ?? null,
@@ -137,24 +137,43 @@ async function fetchArtificialAnalysis() {
   const key = process.env.ARTIFICIAL_ANALYSIS_API_KEY;
   if (!key) throw new Error("Missing ARTIFICIAL_ANALYSIS_API_KEY.");
   log("Fetching Artificial Analysis live data");
-  const response = await fetch(AA_URL, {
-    headers: {
-      "x-api-key": key
+  let endpoint = AA_URL;
+  const data = [];
+  let promptOptions = null;
+  for (let page = 1; ; page += 1) {
+    const url = new URL(endpoint);
+    url.searchParams.set("page", String(page));
+    const headers = { "x-api-key": key };
+    let response = await fetch(url, { headers });
+    if (page === 1 && response.status === 403) {
+      await response.body?.cancel();
+      endpoint = `${AA_URL}/free`;
+      url.pathname += "/free";
+      response = await fetch(url, { headers });
     }
-  });
-
-  if (!response.ok) {
-    const body = await response.text();
-    throw new Error(`Artificial Analysis API returned ${response.status}: ${body.slice(0, 400)}`);
+    if (!response.ok) {
+      const body = await response.text();
+      throw new Error(`Artificial Analysis API page ${page} returned ${response.status}: ${body.slice(0, 400)}`);
+    }
+    const result = await response.json();
+    if (!Array.isArray(result?.data) || result.pagination?.page !== page ||
+        typeof result.pagination.has_more !== "boolean") {
+      throw new Error(`Invalid Artificial Analysis response on page ${page}.`);
+    }
+    data.push(...result.data);
+    promptOptions ??= result.prompt_options ?? null;
+    if (!result.pagination.has_more) break;
   }
 
-  const payload = await response.json();
+  if (!data.length) throw new Error("Artificial Analysis returned no models.");
+  const payload = { data, prompt_options: promptOptions };
   const fetchedAt = new Date().toISOString();
   await fs.mkdir(path.dirname(rawCachePath), { recursive: true });
   await fs.writeFile(rawCachePath, `${JSON.stringify({ fetchedAt, payload }, null, 2)}\n`, "utf8");
   return {
     fetchedAt,
     source: "live",
+    endpoint,
     warning: null,
     promptOptions: payload?.prompt_options ?? null,
     models: normalizeAaPayload(payload)
@@ -420,7 +439,7 @@ function normalizeWebsiteModel(model) {
     slug: cleanText(model.slug),
     intelligenceIndexCost: normalizeIntelligenceIndexCost(model.intelligence_index_cost ?? model.intelligenceIndexCost),
     intelligenceIndexCostPerTask: normalizeIntelligenceIndexCost(
-      model.intelligence_index_cost_per_task?.cost ??
+      indexCost?.cost_per_task ?? model.intelligence_index_cost_per_task?.cost ??
         model.intelligence_index_cost_per_task ??
         model.intelligenceIndexCostPerTask?.cost ??
         model.intelligenceIndexCostPerTask
@@ -580,6 +599,9 @@ function normalizeIntelligenceIndexOutputTokensPerTask(value) {
 
 function normalizeAaModel(model) {
   const pricing = model.pricing || {};
+  const performance = model.performance ?? {};
+  const performanceV3 = model.performance_v3 ?? {};
+  const indexCost = model.artificial_analysis_intelligence_index_cost;
   return {
     id: model.id,
     name: model.name,
@@ -595,19 +617,21 @@ function normalizeAaModel(model) {
       output: numberOrNull(pricing.price_1m_output_tokens)
     },
     performance: {
-      outputTokensPerSecond: numberOrNull(model.median_output_tokens_per_second),
-      timeToFirstTokenSeconds: numberOrNull(model.median_time_to_first_token_seconds),
-      timeToFirstAnswerTokenSeconds: numberOrNull(model.median_time_to_first_answer_token)
+      outputTokensPerSecond: numberOrNull(performance.median_output_tokens_per_second ?? model.median_output_tokens_per_second ?? performanceV3.mean_output_tokens_per_second),
+      timeToFirstTokenSeconds: numberOrNull(performance.median_time_to_first_token_seconds ?? model.median_time_to_first_token_seconds ?? performanceV3.mean_time_to_first_token_seconds),
+      timeToFirstAnswerTokenSeconds: numberOrNull(performance.median_time_to_first_answer_token_seconds ?? model.median_time_to_first_answer_token ?? performanceV3.mean_time_to_first_answer_token_seconds)
     },
-    intelligenceIndexCost: normalizeIntelligenceIndexCost(model.intelligence_index_cost ?? pricing.intelligence_index_cost),
+    intelligenceIndexCost: normalizeIntelligenceIndexCost(indexCost ?? model.intelligence_index_cost ?? pricing.intelligence_index_cost),
     intelligenceIndexCostPerTask: normalizeIntelligenceIndexCost(
-      model.intelligence_index_cost_per_task?.cost ?? model.intelligence_index_cost_per_task
+      indexCost?.cost_per_task ?? model.intelligence_index_cost_per_task?.cost ?? model.intelligence_index_cost_per_task
     ),
-    intelligenceIndexTokenCounts: normalizeIntelligenceIndexTokenCounts(model.intelligence_index_token_counts),
+    intelligenceIndexTokenCounts: normalizeIntelligenceIndexTokenCounts(
+      model.artificial_analysis_intelligence_index_token_counts ?? model.intelligence_index_token_counts
+    ),
     intelligenceIndexOutputTokensPerTask: normalizeIntelligenceIndexOutputTokensPerTask(
       model.intelligence_index_output_tokens_per_task
     ),
-    intelligenceIndexTimePerTask: numberOrNull(model.intelligence_index_time_per_task)
+    intelligenceIndexTimePerTask: numberOrNull(performanceV3.time_per_task_seconds ?? model.intelligence_index_time_per_task)
   };
 }
 

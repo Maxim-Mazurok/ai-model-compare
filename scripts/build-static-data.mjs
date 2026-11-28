@@ -439,7 +439,7 @@ function normalizeWebsiteModel(model) {
     slug: cleanText(model.slug),
     intelligenceIndexCost: normalizeIntelligenceIndexCost(model.intelligence_index_cost ?? model.intelligenceIndexCost),
     intelligenceIndexCostPerTask: normalizeIntelligenceIndexCost(
-      indexCost?.cost_per_task ?? model.intelligence_index_cost_per_task?.cost ??
+      model.intelligence_index_cost_per_task?.cost ??
         model.intelligence_index_cost_per_task ??
         model.intelligenceIndexCostPerTask?.cost ??
         model.intelligenceIndexCostPerTask

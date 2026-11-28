@@ -10,7 +10,8 @@ permissions:
 
 jobs:
   update:
-    runs-on: ubuntu-latest
+    # Playwright 1.60 supports Ubuntu 24.04.
+    runs-on: ubuntu-24.04
     env:
       GITHUB_TOKEN: ${{ github.token }}
       ARTIFICIAL_ANALYSIS_API_KEY: ${{ secrets.ARTIFICIAL_ANALYSIS_API_KEY }}

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-28T05:04:50.802Z",
+  "generatedAt": "2026-11-28T05:43:40.123Z",
   "generatedBy": "scripts/update-model-routes.mjs",
   "defaults": {
     "cachedInputMultiplier": 0.1
@@ -9,58 +9,56 @@
     {
       "id": "azure-foundry-global-standard",
       "url": "https://prices.azure.com/api/retail/prices",
-      "fetchedAt": "2026-11-28T05:05:18.944Z",
+      "fetchedAt": "2026-11-28T05:43:52.162Z",
       "status": "ok",
       "count": 13792,
-      "durationMs": 28118
+      "durationMs": 11998
     },
     {
       "id": "claude-pricing",
       "url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
-      "fetchedAt": "2026-11-28T05:04:51.066Z",
+      "fetchedAt": "2026-11-28T05:43:40.446Z",
       "status": "error",
       "warning": "claude-pricing: Could not find markdown table with headers: Model, Base Input Tokens, Cache Hits & Refreshes",
-      "durationMs": 247
+      "durationMs": 294
     },
     {
       "id": "codex-credit-value",
       "url": "https://help.openai.com/en/articles/20001147-codex-credits-for-students-terms-of-service",
-      "fetchedAt": "2026-11-28T05:04:58.034Z",
-      "status": "error",
-      "warning": "codex-credit-value: Could not find a credits-to-dollar equivalence statement.",
-      "durationMs": 7208
+      "fetchedAt": "2026-11-28T05:43:42.561Z",
+      "status": "ok",
+      "count": null,
+      "durationMs": 2397
     },
     {
       "id": "codex-rate-card",
       "url": "https://help.openai.com/en/articles/20001106-codex-rate-card",
-      "fetchedAt": "2026-11-28T05:05:12.933Z",
+      "fetchedAt": "2026-11-28T05:43:41.984Z",
       "status": "error",
-      "warning": "codex-rate-card: page.waitForSelector: Timeout 20000ms exceeded.\nCall log:\n  - waiting for locator('table') to be visible\n",
-      "durationMs": 22113
+      "warning": "codex-rate-card: Could not find the token-based Codex rate-card table.",
+      "durationMs": 1830
     },
     {
       "id": "github-copilot-pricing",
       "url": "https://raw.githubusercontent.com/github/docs/main/data/tables/copilot/models-and-pricing.yml",
-      "fetchedAt": "2026-11-28T05:04:51.024Z",
+      "fetchedAt": "2026-11-28T05:43:40.542Z",
       "status": "ok",
       "count": 48,
-      "durationMs": 214
+      "durationMs": 406
     },
     {
       "id": "github-models-catalog",
       "url": "https://models.github.ai/catalog/models",
-      "fetchedAt": "2026-11-28T05:04:51.593Z",
+      "fetchedAt": "2026-11-28T05:43:40.724Z",
       "status": "error",
       "warning": "github-models-catalog: Unexpected token 'O', \"OK\r\n\" is not valid JSON",
-      "durationMs": 783
+      "durationMs": 589
     }
   ],
   "warnings": [
     "claude-pricing: Could not find markdown table with headers: Model, Base Input Tokens, Cache Hits & Refreshes",
     "github-models-catalog: Unexpected token 'O', \"OK\r\n\" is not valid JSON",
-    "codex-credit-value: Could not find a credits-to-dollar equivalence statement.",
-    "codex-rate-card: page.waitForSelector: Timeout 20000ms exceeded.\nCall log:\n  - waiting for locator('table') to be visible\n",
-    "codex-rate-card: skipped Codex variants because the credit-to-dollar conversion source was unavailable.",
+    "codex-rate-card: Could not find the token-based Codex rate-card table.",
     "claude-pricing: preserved 11 existing Claude pricing variants because claude-pricing could not be refreshed.",
     "codex-rate-card: preserved 9 existing Codex rate card variants because codex-rate-card, codex-credit-value could not be refreshed."
   ],
@@ -93,7 +91,7 @@
       },
       "metadata": {
         "preservedFromPriorRun": true,
-        "preservedAt": "2026-11-28T05:04:50.802Z",
+        "preservedAt": "2026-11-28T05:43:40.123Z",
         "preservationReason": "claude-pricing could not be refreshed"
       }
     },
@@ -125,7 +123,7 @@
       },
       "metadata": {
         "preservedFromPriorRun": true,
-        "preservedAt": "2026-11-28T05:04:50.802Z",
+        "preservedAt": "2026-11-28T05:43:40.123Z",
         "preservationReason": "claude-pricing could not be refreshed"
       }
     },
@@ -157,7 +155,7 @@
       },
       "metadata": {
         "preservedFromPriorRun": true,
-        "preservedAt": "2026-11-28T05:04:50.802Z",
+        "preservedAt": "2026-11-28T05:43:40.123Z",
         "preservationReason": "claude-pricing could not be refreshed"
       }
     },
@@ -189,7 +187,7 @@
       },
       "metadata": {
         "preservedFromPriorRun": true,
-        "preservedAt": "2026-11-28T05:04:50.802Z",
+        "preservedAt": "2026-11-28T05:43:40.123Z",
         "preservationReason": "claude-pricing could not be refreshed"
       }
     },
@@ -221,7 +219,7 @@
       },
       "metadata": {
         "preservedFromPriorRun": true,
-        "preservedAt": "2026-11-28T05:04:50.802Z",
+        "preservedAt": "2026-11-28T05:43:40.123Z",
         "preservationReason": "claude-pricing could not be refreshed"
       }
     },
@@ -253,7 +251,7 @@
       },
       "metadata": {
         "preservedFromPriorRun": true,
-        "preservedAt": "2026-11-28T05:04:50.802Z",
+        "preservedAt": "2026-11-28T05:43:40.123Z",
         "preservationReason": "claude-pricing could not be refreshed"
       }
     },
@@ -285,7 +283,7 @@
       },
       "metadata": {
         "preservedFromPriorRun": true,
-        "preservedAt": "2026-11-28T05:04:50.802Z",
+        "preservedAt": "2026-11-28T05:43:40.123Z",
         "preservationReason": "claude-pricing could not be refreshed"
       }
     },
@@ -317,7 +315,7 @@
       },
       "metadata": {
         "preservedFromPriorRun": true,
-        "preservedAt": "2026-11-28T05:04:50.802Z",
+        "preservedAt": "2026-11-28T05:43:40.123Z",
         "preservationReason": "claude-pricing could not be refreshed"
       }
     },
@@ -349,7 +347,7 @@
       },
       "metadata": {
         "preservedFromPriorRun": true,
-        "preservedAt": "2026-11-28T05:04:50.802Z",
+        "preservedAt": "2026-11-28T05:43:40.123Z",
         "preservationReason": "claude-pricing could not be refreshed"
       }
     },
@@ -381,7 +379,7 @@
       },
       "metadata": {
         "preservedFromPriorRun": true,
-        "preservedAt": "2026-11-28T05:04:50.802Z",
+        "preservedAt": "2026-11-28T05:43:40.123Z",
         "preservationReason": "claude-pricing could not be refreshed"
       }
     },
@@ -413,7 +411,7 @@
       },
       "metadata": {
         "preservedFromPriorRun": true,
-        "preservedAt": "2026-11-28T05:04:50.802Z",
+        "preservedAt": "2026-11-28T05:43:40.123Z",
         "preservationReason": "claude-pricing could not be refreshed"
       }
     },
@@ -58960,7 +58958,7 @@
           "dollarsPerCredit": 0.04
         },
         "preservedFromPriorRun": true,
-        "preservedAt": "2026-11-28T05:04:50.802Z",
+        "preservedAt": "2026-11-28T05:43:40.123Z",
         "preservationReason": "codex-rate-card, codex-credit-value could not be refreshed"
       }
     },
@@ -59003,7 +59001,7 @@
           "dollarsPerCredit": 0.04
         },
         "preservedFromPriorRun": true,
-        "preservedAt": "2026-11-28T05:04:50.802Z",
+        "preservedAt": "2026-11-28T05:43:40.123Z",
         "preservationReason": "codex-rate-card, codex-credit-value could not be refreshed"
       }
     },
@@ -59046,7 +59044,7 @@
           "dollarsPerCredit": 0.04
         },
         "preservedFromPriorRun": true,
-        "preservedAt": "2026-11-28T05:04:50.802Z",
+        "preservedAt": "2026-11-28T05:43:40.123Z",
         "preservationReason": "codex-rate-card, codex-credit-value could not be refreshed"
       }
     },
@@ -59089,7 +59087,7 @@
           "dollarsPerCredit": 0.04
         },
         "preservedFromPriorRun": true,
-        "preservedAt": "2026-11-28T05:04:50.802Z",
+        "preservedAt": "2026-11-28T05:43:40.123Z",
         "preservationReason": "codex-rate-card, codex-credit-value could not be refreshed"
       }
     },
@@ -59132,7 +59130,7 @@
           "dollarsPerCredit": 0.04
         },
         "preservedFromPriorRun": true,
-        "preservedAt": "2026-11-28T05:04:50.802Z",
+        "preservedAt": "2026-11-28T05:43:40.123Z",
         "preservationReason": "codex-rate-card, codex-credit-value could not be refreshed"
       }
     },
@@ -59175,7 +59173,7 @@
           "dollarsPerCredit": 0.04
         },
         "preservedFromPriorRun": true,
-        "preservedAt": "2026-11-28T05:04:50.802Z",
+        "preservedAt": "2026-11-28T05:43:40.123Z",
         "preservationReason": "codex-rate-card, codex-credit-value could not be refreshed"
       }
     },
@@ -59218,7 +59216,7 @@
           "dollarsPerCredit": 0.04
         },
         "preservedFromPriorRun": true,
-        "preservedAt": "2026-11-28T05:04:50.802Z",
+        "preservedAt": "2026-11-28T05:43:40.123Z",
         "preservationReason": "codex-rate-card, codex-credit-value could not be refreshed"
       }
     },
@@ -59261,7 +59259,7 @@
           "dollarsPerCredit": 0.04
         },
         "preservedFromPriorRun": true,
-        "preservedAt": "2026-11-28T05:04:50.802Z",
+        "preservedAt": "2026-11-28T05:43:40.123Z",
         "preservationReason": "codex-rate-card, codex-credit-value could not be refreshed"
       }
     },
@@ -59304,7 +59302,7 @@
           "dollarsPerCredit": 0.04
         },
         "preservedFromPriorRun": true,
-        "preservedAt": "2026-11-28T05:04:50.802Z",
+        "preservedAt": "2026-11-28T05:43:40.123Z",
         "preservationReason": "codex-rate-card, codex-credit-value could not be refreshed"
       }
     },

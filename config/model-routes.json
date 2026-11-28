@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-28T07:25:48.846Z",
+  "generatedAt": "2026-11-28T07:30:11.053Z",
   "generatedBy": "scripts/update-model-routes.mjs",
   "defaults": {
     "cachedInputMultiplier": 0.1
@@ -9,42 +9,42 @@
     {
       "id": "azure-foundry-global-standard",
       "url": "https://prices.azure.com/api/retail/prices",
-      "fetchedAt": "2026-11-28T07:26:00.023Z",
+      "fetchedAt": "2026-11-28T07:30:24.114Z",
       "status": "ok",
       "count": 13792,
-      "durationMs": 11145
+      "durationMs": 13040
     },
     {
       "id": "claude-pricing",
       "url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
-      "fetchedAt": "2026-11-28T07:25:49.154Z",
+      "fetchedAt": "2026-11-28T07:30:11.334Z",
       "status": "ok",
       "count": 18,
-      "durationMs": 280
+      "durationMs": 263
     },
     {
       "id": "codex-credit-value",
       "url": "https://help.openai.com/en/articles/20001147-codex-credits-for-students-terms-of-service",
-      "fetchedAt": "2026-11-28T07:25:49.141Z",
+      "fetchedAt": "2026-11-28T07:30:11.439Z",
       "status": "ok",
       "count": null,
-      "durationMs": 264
+      "durationMs": 366
     },
     {
       "id": "codex-rate-card",
       "url": "https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing",
-      "fetchedAt": "2026-11-28T07:25:49.446Z",
+      "fetchedAt": "2026-11-28T07:30:13.140Z",
       "status": "ok",
       "count": 20,
-      "durationMs": 571
+      "durationMs": 2068
     },
     {
       "id": "github-copilot-pricing",
       "url": "https://raw.githubusercontent.com/github/docs/main/data/tables/copilot/models-and-pricing.yml",
-      "fetchedAt": "2026-11-28T07:25:49.033Z",
+      "fetchedAt": "2026-11-28T07:30:11.151Z",
       "status": "ok",
       "count": 48,
-      "durationMs": 175
+      "durationMs": 89
     }
   ],
   "warnings": [],

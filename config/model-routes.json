@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-28T05:43:40.123Z",
+  "generatedAt": "2026-11-28T07:25:48.846Z",
   "generatedBy": "scripts/update-model-routes.mjs",
   "defaults": {
     "cachedInputMultiplier": 0.1
@@ -9,60 +9,102 @@
     {
       "id": "azure-foundry-global-standard",
       "url": "https://prices.azure.com/api/retail/prices",
-      "fetchedAt": "2026-11-28T05:43:52.162Z",
+      "fetchedAt": "2026-11-28T07:26:00.023Z",
       "status": "ok",
       "count": 13792,
-      "durationMs": 11998
+      "durationMs": 11145
     },
     {
       "id": "claude-pricing",
       "url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
-      "fetchedAt": "2026-11-28T05:43:40.446Z",
-      "status": "error",
-      "warning": "claude-pricing: Could not find markdown table with headers: Model, Base Input Tokens, Cache Hits & Refreshes",
-      "durationMs": 294
+      "fetchedAt": "2026-11-28T07:25:49.154Z",
+      "status": "ok",
+      "count": 18,
+      "durationMs": 280
     },
     {
       "id": "codex-credit-value",
       "url": "https://help.openai.com/en/articles/20001147-codex-credits-for-students-terms-of-service",
-      "fetchedAt": "2026-11-28T05:43:42.561Z",
+      "fetchedAt": "2026-11-28T07:25:49.141Z",
       "status": "ok",
       "count": null,
-      "durationMs": 2397
+      "durationMs": 264
     },
     {
       "id": "codex-rate-card",
-      "url": "https://help.openai.com/en/articles/20001106-codex-rate-card",
-      "fetchedAt": "2026-11-28T05:43:41.984Z",
-      "status": "error",
-      "warning": "codex-rate-card: Could not find the token-based Codex rate-card table.",
-      "durationMs": 1830
+      "url": "https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing",
+      "fetchedAt": "2026-11-28T07:25:49.446Z",
+      "status": "ok",
+      "count": 20,
+      "durationMs": 571
     },
     {
       "id": "github-copilot-pricing",
       "url": "https://raw.githubusercontent.com/github/docs/main/data/tables/copilot/models-and-pricing.yml",
-      "fetchedAt": "2026-11-28T05:43:40.542Z",
+      "fetchedAt": "2026-11-28T07:25:49.033Z",
       "status": "ok",
       "count": 48,
-      "durationMs": 406
-    },
-    {
-      "id": "github-models-catalog",
-      "url": "https://models.github.ai/catalog/models",
-      "fetchedAt": "2026-11-28T05:43:40.724Z",
-      "status": "error",
-      "warning": "github-models-catalog: Unexpected token 'O', \"OK\r\n\" is not valid JSON",
-      "durationMs": 589
+      "durationMs": 175
     }
   ],
-  "warnings": [
-    "claude-pricing: Could not find markdown table with headers: Model, Base Input Tokens, Cache Hits & Refreshes",
-    "github-models-catalog: Unexpected token 'O', \"OK\r\n\" is not valid JSON",
-    "codex-rate-card: Could not find the token-based Codex rate-card table.",
-    "claude-pricing: preserved 11 existing Claude pricing variants because claude-pricing could not be refreshed.",
-    "codex-rate-card: preserved 9 existing Codex rate card variants because codex-rate-card, codex-credit-value could not be refreshed."
-  ],
+  "warnings": [],
   "variants": [
+    {
+      "id": "anthropic-claude-fable-5-1",
+      "label": "Claude Fable 5.1",
+      "modelSlug": "claude-fable-5-1",
+      "provider": "Anthropic",
+      "route": "anthropic-api",
+      "taskTags": [
+        "anthropic",
+        "api",
+        "claude"
+      ],
+      "options": {
+        "reasoning": "standard",
+        "effort": "standard",
+        "speed": "standard",
+        "speedMultiplier": 1
+      },
+      "pricing": {
+        "input": 10,
+        "cachedInput": 0.25,
+        "output": 50,
+        "cacheWrite": 12.5,
+        "cacheWrite1h": 20,
+        "unit": "usd_per_1m_tokens",
+        "source": "Anthropic Claude pricing markdown table."
+      },
+      "metadata": {}
+    },
+    {
+      "id": "anthropic-claude-fable-5-2",
+      "label": "Claude Fable 5.2",
+      "modelSlug": "claude-fable-5-2",
+      "provider": "Anthropic",
+      "route": "anthropic-api",
+      "taskTags": [
+        "anthropic",
+        "api",
+        "claude"
+      ],
+      "options": {
+        "reasoning": "standard",
+        "effort": "standard",
+        "speed": "standard",
+        "speedMultiplier": 1
+      },
+      "pricing": {
+        "input": 8,
+        "cachedInput": 0.2,
+        "output": 40,
+        "cacheWrite": 10,
+        "cacheWrite1h": 16,
+        "unit": "usd_per_1m_tokens",
+        "source": "Anthropic Claude pricing markdown table."
+      },
+      "metadata": {}
+    },
     {
       "id": "anthropic-claude-fable-5",
       "label": "Claude Fable 5",
@@ -89,11 +131,7 @@
         "unit": "usd_per_1m_tokens",
         "source": "Anthropic Claude pricing markdown table."
       },
-      "metadata": {
-        "preservedFromPriorRun": true,
-        "preservedAt": "2026-11-28T05:43:40.123Z",
-        "preservationReason": "claude-pricing could not be refreshed"
-      }
+      "metadata": {}
     },
     {
       "id": "anthropic-claude-haiku-4-5",
@@ -121,16 +159,96 @@
         "unit": "usd_per_1m_tokens",
         "source": "Anthropic Claude pricing markdown table."
       },
-      "metadata": {
-        "preservedFromPriorRun": true,
-        "preservedAt": "2026-11-28T05:43:40.123Z",
-        "preservationReason": "claude-pricing could not be refreshed"
-      }
+      "metadata": {}
     },
     {
-      "id": "anthropic-claude-mythos-5-limited-availability",
-      "label": "Claude Mythos 5 (limited availability)",
-      "modelSlug": "claude-mythos-5-limited-availability",
+      "id": "anthropic-claude-haiku-5-5",
+      "label": "Claude Haiku 5.5",
+      "modelSlug": "claude-haiku-5-5",
+      "provider": "Anthropic",
+      "route": "anthropic-api",
+      "taskTags": [
+        "anthropic",
+        "api",
+        "claude"
+      ],
+      "options": {
+        "reasoning": "standard",
+        "effort": "standard",
+        "speed": "standard",
+        "speedMultiplier": 1
+      },
+      "pricing": {
+        "input": 0.1,
+        "cachedInput": 0.01,
+        "output": 0.5,
+        "cacheWrite": 0.125,
+        "cacheWrite1h": 0.2,
+        "unit": "usd_per_1m_tokens",
+        "source": "Anthropic Claude pricing markdown table."
+      },
+      "metadata": {}
+    },
+    {
+      "id": "anthropic-claude-mythos-5-1",
+      "label": "Claude Mythos 5.1",
+      "modelSlug": "claude-mythos-5-1",
+      "provider": "Anthropic",
+      "route": "anthropic-api",
+      "taskTags": [
+        "anthropic",
+        "api",
+        "claude"
+      ],
+      "options": {
+        "reasoning": "standard",
+        "effort": "standard",
+        "speed": "standard",
+        "speedMultiplier": 1
+      },
+      "pricing": {
+        "input": 10,
+        "cachedInput": 0.25,
+        "output": 50,
+        "cacheWrite": 12.5,
+        "cacheWrite1h": 20,
+        "unit": "usd_per_1m_tokens",
+        "source": "Anthropic Claude pricing markdown table."
+      },
+      "metadata": {}
+    },
+    {
+      "id": "anthropic-claude-mythos-5-2",
+      "label": "Claude Mythos 5.2",
+      "modelSlug": "claude-mythos-5-2",
+      "provider": "Anthropic",
+      "route": "anthropic-api",
+      "taskTags": [
+        "anthropic",
+        "api",
+        "claude"
+      ],
+      "options": {
+        "reasoning": "standard",
+        "effort": "standard",
+        "speed": "standard",
+        "speedMultiplier": 1
+      },
+      "pricing": {
+        "input": 8,
+        "cachedInput": 0.2,
+        "output": 40,
+        "cacheWrite": 10,
+        "cacheWrite1h": 16,
+        "unit": "usd_per_1m_tokens",
+        "source": "Anthropic Claude pricing markdown table."
+      },
+      "metadata": {}
+    },
+    {
+      "id": "anthropic-claude-mythos-5",
+      "label": "Claude Mythos 5",
+      "modelSlug": "claude-mythos-5",
       "provider": "Anthropic",
       "route": "anthropic-api",
       "taskTags": [
@@ -153,11 +271,7 @@
         "unit": "usd_per_1m_tokens",
         "source": "Anthropic Claude pricing markdown table."
       },
-      "metadata": {
-        "preservedFromPriorRun": true,
-        "preservedAt": "2026-11-28T05:43:40.123Z",
-        "preservationReason": "claude-pricing could not be refreshed"
-      }
+      "metadata": {}
     },
     {
       "id": "anthropic-claude-opus-4-5",
@@ -185,11 +299,7 @@
         "unit": "usd_per_1m_tokens",
         "source": "Anthropic Claude pricing markdown table."
       },
-      "metadata": {
-        "preservedFromPriorRun": true,
-        "preservedAt": "2026-11-28T05:43:40.123Z",
-        "preservationReason": "claude-pricing could not be refreshed"
-      }
+      "metadata": {}
     },
     {
       "id": "anthropic-claude-opus-4-6",
@@ -217,11 +327,7 @@
         "unit": "usd_per_1m_tokens",
         "source": "Anthropic Claude pricing markdown table."
       },
-      "metadata": {
-        "preservedFromPriorRun": true,
-        "preservedAt": "2026-11-28T05:43:40.123Z",
-        "preservationReason": "claude-pricing could not be refreshed"
-      }
+      "metadata": {}
     },
     {
       "id": "anthropic-claude-opus-4-7",
@@ -249,11 +355,7 @@
         "unit": "usd_per_1m_tokens",
         "source": "Anthropic Claude pricing markdown table."
       },
-      "metadata": {
-        "preservedFromPriorRun": true,
-        "preservedAt": "2026-11-28T05:43:40.123Z",
-        "preservationReason": "claude-pricing could not be refreshed"
-      }
+      "metadata": {}
     },
     {
       "id": "anthropic-claude-opus-4-8",
@@ -281,11 +383,35 @@
         "unit": "usd_per_1m_tokens",
         "source": "Anthropic Claude pricing markdown table."
       },
-      "metadata": {
-        "preservedFromPriorRun": true,
-        "preservedAt": "2026-11-28T05:43:40.123Z",
-        "preservationReason": "claude-pricing could not be refreshed"
-      }
+      "metadata": {}
+    },
+    {
+      "id": "anthropic-claude-opus-5-5",
+      "label": "Claude Opus 5.5",
+      "modelSlug": "claude-opus-5-5",
+      "provider": "Anthropic",
+      "route": "anthropic-api",
+      "taskTags": [
+        "anthropic",
+        "api",
+        "claude"
+      ],
+      "options": {
+        "reasoning": "reasoning",
+        "effort": "high",
+        "speed": "standard",
+        "speedMultiplier": 1
+      },
+      "pricing": {
+        "input": 4,
+        "cachedInput": 0.2,
+        "output": 20,
+        "cacheWrite": 5,
+        "cacheWrite1h": 8,
+        "unit": "usd_per_1m_tokens",
+        "source": "Anthropic Claude pricing markdown table."
+      },
+      "metadata": {}
     },
     {
       "id": "anthropic-claude-opus-5",
@@ -313,11 +439,7 @@
         "unit": "usd_per_1m_tokens",
         "source": "Anthropic Claude pricing markdown table."
       },
-      "metadata": {
-        "preservedFromPriorRun": true,
-        "preservedAt": "2026-11-28T05:43:40.123Z",
-        "preservationReason": "claude-pricing could not be refreshed"
-      }
+      "metadata": {}
     },
     {
       "id": "anthropic-claude-sonnet-4-5",
@@ -345,11 +467,7 @@
         "unit": "usd_per_1m_tokens",
         "source": "Anthropic Claude pricing markdown table."
       },
-      "metadata": {
-        "preservedFromPriorRun": true,
-        "preservedAt": "2026-11-28T05:43:40.123Z",
-        "preservationReason": "claude-pricing could not be refreshed"
-      }
+      "metadata": {}
     },
     {
       "id": "anthropic-claude-sonnet-4-6",
@@ -377,11 +495,35 @@
         "unit": "usd_per_1m_tokens",
         "source": "Anthropic Claude pricing markdown table."
       },
-      "metadata": {
-        "preservedFromPriorRun": true,
-        "preservedAt": "2026-11-28T05:43:40.123Z",
-        "preservationReason": "claude-pricing could not be refreshed"
-      }
+      "metadata": {}
+    },
+    {
+      "id": "anthropic-claude-sonnet-5-5",
+      "label": "Claude Sonnet 5.5",
+      "modelSlug": "claude-sonnet-5-5",
+      "provider": "Anthropic",
+      "route": "anthropic-api",
+      "taskTags": [
+        "anthropic",
+        "api",
+        "claude"
+      ],
+      "options": {
+        "reasoning": "reasoning",
+        "effort": "standard",
+        "speed": "standard",
+        "speedMultiplier": 1
+      },
+      "pricing": {
+        "input": 2,
+        "cachedInput": 0.1,
+        "output": 10,
+        "cacheWrite": 2.5,
+        "cacheWrite1h": 4,
+        "unit": "usd_per_1m_tokens",
+        "source": "Anthropic Claude pricing markdown table."
+      },
+      "metadata": {}
     },
     {
       "id": "anthropic-claude-sonnet-5",
@@ -409,11 +551,7 @@
         "unit": "usd_per_1m_tokens",
         "source": "Anthropic Claude pricing markdown table."
       },
-      "metadata": {
-        "preservedFromPriorRun": true,
-        "preservedAt": "2026-11-28T05:43:40.123Z",
-        "preservationReason": "claude-pricing could not be refreshed"
-      }
+      "metadata": {}
     },
     {
       "id": "azure-foundry-6-astra-longco-flex-10-1-37-5",
@@ -58920,6 +59058,126 @@
       }
     },
     {
+      "id": "codex-daybreak-blue-gpt-5-6-sol",
+      "label": "Daybreak Blue (GPT-5.6 Sol)",
+      "modelSlug": "daybreak-blue-gpt-5-6-sol",
+      "provider": "Codex",
+      "route": "codex-flexible-pricing",
+      "taskTags": [
+        "agent",
+        "codex",
+        "coding",
+        "openai"
+      ],
+      "options": {
+        "reasoning": "reasoning",
+        "effort": "standard",
+        "speed": "standard",
+        "speedMultiplier": 1
+      },
+      "pricing": {
+        "input": 4,
+        "cachedInput": 0.4,
+        "output": 20,
+        "unit": "usd_per_1m_tokens",
+        "source": "OpenAI Help Center Codex rate card converted from credits to USD using 2500 credits = $100."
+      },
+      "metadata": {
+        "originalCreditRates": {
+          "input": 100,
+          "cachedInput": 10,
+          "output": 500,
+          "unit": "credits_per_1m_tokens"
+        },
+        "creditConversion": {
+          "credits": 2500,
+          "dollars": 100,
+          "creditsPerDollar": 25,
+          "dollarsPerCredit": 0.04
+        }
+      }
+    },
+    {
+      "id": "codex-daybreak-red-gpt-5-5-cyber-and-gpt-5-6-cyber",
+      "label": "Daybreak Red (GPT-5.5 Cyber and GPT-5.6 Cyber)",
+      "modelSlug": "daybreak-red-gpt-5-5-cyber-and-gpt-5-6-cyber",
+      "provider": "Codex",
+      "route": "codex-flexible-pricing",
+      "taskTags": [
+        "agent",
+        "codex",
+        "coding",
+        "openai"
+      ],
+      "options": {
+        "reasoning": "reasoning",
+        "effort": "high",
+        "speed": "standard",
+        "speedMultiplier": 1
+      },
+      "pricing": {
+        "input": 12.5,
+        "cachedInput": 1.25,
+        "output": 75,
+        "unit": "usd_per_1m_tokens",
+        "source": "OpenAI Help Center Codex rate card converted from credits to USD using 2500 credits = $100."
+      },
+      "metadata": {
+        "originalCreditRates": {
+          "input": 312.5,
+          "cachedInput": 31.25,
+          "output": 1875,
+          "unit": "credits_per_1m_tokens"
+        },
+        "creditConversion": {
+          "credits": 2500,
+          "dollars": 100,
+          "creditsPerDollar": 25,
+          "dollarsPerCredit": 0.04
+        }
+      }
+    },
+    {
+      "id": "codex-daybreak-red-gpt-6-cyber-codex-only",
+      "label": "Daybreak Red (GPT-6 Cyber, Codex only)",
+      "modelSlug": "daybreak-red-gpt-6-cyber-codex-only",
+      "provider": "Codex",
+      "route": "codex-flexible-pricing",
+      "taskTags": [
+        "agent",
+        "codex",
+        "coding",
+        "openai"
+      ],
+      "options": {
+        "reasoning": "reasoning",
+        "effort": "standard",
+        "speed": "standard",
+        "speedMultiplier": 1
+      },
+      "pricing": {
+        "input": 20,
+        "cachedInput": 2,
+        "output": 100,
+        "unit": "usd_per_1m_tokens",
+        "source": "OpenAI Help Center Codex rate card converted from credits to USD using 2500 credits = $100."
+      },
+      "metadata": {
+        "originalCreditRates": {
+          "input": 500,
+          "cachedInput": 50,
+          "output": 2500,
+          "unit": "credits_per_1m_tokens"
+        },
+        "creditConversion": {
+          "credits": 2500,
+          "dollars": 100,
+          "creditsPerDollar": 25,
+          "dollarsPerCredit": 0.04
+        }
+      }
+    },
+    {
       "id": "codex-gpt-5-2",
       "label": "GPT-5.2",
       "modelSlug": "gpt-5-2",
@@ -58956,10 +59214,7 @@
           "dollars": 100,
           "creditsPerDollar": 25,
           "dollarsPerCredit": 0.04
-        },
-        "preservedFromPriorRun": true,
-        "preservedAt": "2026-11-28T05:43:40.123Z",
-        "preservationReason": "codex-rate-card, codex-credit-value could not be refreshed"
+        }
       }
     },
     {
@@ -58999,145 +59254,13 @@
           "dollars": 100,
           "creditsPerDollar": 25,
           "dollarsPerCredit": 0.04
-        },
-        "preservedFromPriorRun": true,
-        "preservedAt": "2026-11-28T05:43:40.123Z",
-        "preservationReason": "codex-rate-card, codex-credit-value could not be refreshed"
+        }
       }
     },
     {
-      "id": "codex-gpt-5-4-mini",
-      "label": "GPT-5.4-Mini",
-      "modelSlug": "gpt-5-4-mini",
-      "provider": "Codex",
-      "route": "codex-flexible-pricing",
-      "taskTags": [
-        "agent",
-        "codex",
-        "coding",
-        "openai"
-      ],
-      "options": {
-        "reasoning": "reasoning",
-        "effort": "high",
-        "speed": "standard",
-        "speedMultiplier": 1
-      },
-      "pricing": {
-        "input": 0.75,
-        "cachedInput": 0.075,
-        "output": 4.52,
-        "unit": "usd_per_1m_tokens",
-        "source": "OpenAI Help Center Codex rate card converted from credits to USD using 2500 credits = $100."
-      },
-      "metadata": {
-        "originalCreditRates": {
-          "input": 18.75,
-          "cachedInput": 1.875,
-          "output": 113,
-          "unit": "credits_per_1m_tokens"
-        },
-        "creditConversion": {
-          "credits": 2500,
-          "dollars": 100,
-          "creditsPerDollar": 25,
-          "dollarsPerCredit": 0.04
-        },
-        "preservedFromPriorRun": true,
-        "preservedAt": "2026-11-28T05:43:40.123Z",
-        "preservationReason": "codex-rate-card, codex-credit-value could not be refreshed"
-      }
-    },
-    {
-      "id": "codex-gpt-5-4",
-      "label": "GPT-5.4",
-      "modelSlug": "gpt-5-4",
-      "provider": "Codex",
-      "route": "codex-flexible-pricing",
-      "taskTags": [
-        "agent",
-        "codex",
-        "coding",
-        "openai"
-      ],
-      "options": {
-        "reasoning": "reasoning",
-        "effort": "high",
-        "speed": "standard",
-        "speedMultiplier": 1
-      },
-      "pricing": {
-        "input": 2.5,
-        "cachedInput": 0.25,
-        "output": 15,
-        "unit": "usd_per_1m_tokens",
-        "source": "OpenAI Help Center Codex rate card converted from credits to USD using 2500 credits = $100."
-      },
-      "metadata": {
-        "originalCreditRates": {
-          "input": 62.5,
-          "cachedInput": 6.25,
-          "output": 375,
-          "unit": "credits_per_1m_tokens"
-        },
-        "creditConversion": {
-          "credits": 2500,
-          "dollars": 100,
-          "creditsPerDollar": 25,
-          "dollarsPerCredit": 0.04
-        },
-        "preservedFromPriorRun": true,
-        "preservedAt": "2026-11-28T05:43:40.123Z",
-        "preservationReason": "codex-rate-card, codex-credit-value could not be refreshed"
-      }
-    },
-    {
-      "id": "codex-gpt-5-5-cyber",
-      "label": "GPT-5.5 Cyber",
-      "modelSlug": "gpt-5-5-cyber",
-      "provider": "Codex",
-      "route": "codex-flexible-pricing",
-      "taskTags": [
-        "agent",
-        "codex",
-        "coding",
-        "openai"
-      ],
-      "options": {
-        "reasoning": "reasoning",
-        "effort": "high",
-        "speed": "standard",
-        "speedMultiplier": 1
-      },
-      "pricing": {
-        "input": 20,
-        "cachedInput": 2,
-        "output": 120,
-        "unit": "usd_per_1m_tokens",
-        "source": "OpenAI Help Center Codex rate card converted from credits to USD using 2500 credits = $100."
-      },
-      "metadata": {
-        "originalCreditRates": {
-          "input": 500,
-          "cachedInput": 50,
-          "output": 3000,
-          "unit": "credits_per_1m_tokens"
-        },
-        "creditConversion": {
-          "credits": 2500,
-          "dollars": 100,
-          "creditsPerDollar": 25,
-          "dollarsPerCredit": 0.04
-        },
-        "preservedFromPriorRun": true,
-        "preservedAt": "2026-11-28T05:43:40.123Z",
-        "preservationReason": "codex-rate-card, codex-credit-value could not be refreshed"
-      }
-    },
-    {
-      "id": "codex-gpt-5-5",
-      "label": "GPT-5.5",
-      "modelSlug": "gpt-5-5",
+      "id": "codex-gpt-5-5-rosalind-discovery",
+      "label": "GPT-5.5 Rosalind Discovery",
+      "modelSlug": "gpt-5-5-rosalind-discovery",
       "provider": "Codex",
       "route": "codex-flexible-pricing",
       "taskTags": [
@@ -59155,7 +59278,7 @@
       "pricing": {
         "input": 5,
         "cachedInput": 0.5,
-        "output": 30,
+        "output": 25,
         "unit": "usd_per_1m_tokens",
         "source": "OpenAI Help Center Codex rate card converted from credits to USD using 2500 credits = $100."
       },
@@ -59163,7 +59286,7 @@
         "originalCreditRates": {
           "input": 125,
           "cachedInput": 12.5,
-          "output": 750,
+          "output": 625,
           "unit": "credits_per_1m_tokens"
         },
         "creditConversion": {
@@ -59171,10 +59294,47 @@
           "dollars": 100,
           "creditsPerDollar": 25,
           "dollarsPerCredit": 0.04
+        }
+      }
+    },
+    {
+      "id": "codex-gpt-5-5-rosalind-research",
+      "label": "GPT-5.5 Rosalind Research",
+      "modelSlug": "gpt-5-5-rosalind-research",
+      "provider": "Codex",
+      "route": "codex-flexible-pricing",
+      "taskTags": [
+        "agent",
+        "codex",
+        "coding",
+        "openai"
+      ],
+      "options": {
+        "reasoning": "reasoning",
+        "effort": "high",
+        "speed": "standard",
+        "speedMultiplier": 1
+      },
+      "pricing": {
+        "input": 5,
+        "cachedInput": 0.5,
+        "output": 25,
+        "unit": "usd_per_1m_tokens",
+        "source": "OpenAI Help Center Codex rate card converted from credits to USD using 2500 credits = $100."
+      },
+      "metadata": {
+        "originalCreditRates": {
+          "input": 125,
+          "cachedInput": 12.5,
+          "output": 625,
+          "unit": "credits_per_1m_tokens"
         },
-        "preservedFromPriorRun": true,
-        "preservedAt": "2026-11-28T05:43:40.123Z",
-        "preservationReason": "codex-rate-card, codex-credit-value could not be refreshed"
+        "creditConversion": {
+          "credits": 2500,
+          "dollars": 100,
+          "creditsPerDollar": 25,
+          "dollarsPerCredit": 0.04
+        }
       }
     },
     {
@@ -59196,17 +59356,17 @@
         "speedMultiplier": 1
       },
       "pricing": {
-        "input": 1,
-        "cachedInput": 0.1,
-        "output": 6,
+        "input": 0.2,
+        "cachedInput": 0.02,
+        "output": 1.2,
         "unit": "usd_per_1m_tokens",
         "source": "OpenAI Help Center Codex rate card converted from credits to USD using 2500 credits = $100."
       },
       "metadata": {
         "originalCreditRates": {
-          "input": 25,
-          "cachedInput": 2.5,
-          "output": 150,
+          "input": 5,
+          "cachedInput": 0.5,
+          "output": 30,
           "unit": "credits_per_1m_tokens"
         },
         "creditConversion": {
@@ -59214,10 +59374,7 @@
           "dollars": 100,
           "creditsPerDollar": 25,
           "dollarsPerCredit": 0.04
-        },
-        "preservedFromPriorRun": true,
-        "preservedAt": "2026-11-28T05:43:40.123Z",
-        "preservationReason": "codex-rate-card, codex-credit-value could not be refreshed"
+        }
       }
     },
     {
@@ -59239,17 +59396,17 @@
         "speedMultiplier": 1
       },
       "pricing": {
-        "input": 5,
-        "cachedInput": 0.5,
-        "output": 30,
+        "input": 4,
+        "cachedInput": 0.4,
+        "output": 20,
         "unit": "usd_per_1m_tokens",
         "source": "OpenAI Help Center Codex rate card converted from credits to USD using 2500 credits = $100."
       },
       "metadata": {
         "originalCreditRates": {
-          "input": 125,
-          "cachedInput": 12.5,
-          "output": 750,
+          "input": 100,
+          "cachedInput": 10,
+          "output": 500,
           "unit": "credits_per_1m_tokens"
         },
         "creditConversion": {
@@ -59257,10 +59414,7 @@
           "dollars": 100,
           "creditsPerDollar": 25,
           "dollarsPerCredit": 0.04
-        },
-        "preservedFromPriorRun": true,
-        "preservedAt": "2026-11-28T05:43:40.123Z",
-        "preservationReason": "codex-rate-card, codex-credit-value could not be refreshed"
+        }
       }
     },
     {
@@ -59282,17 +59436,17 @@
         "speedMultiplier": 1
       },
       "pricing": {
-        "input": 2.5,
-        "cachedInput": 0.25,
-        "output": 15,
+        "input": 2,
+        "cachedInput": 0.2,
+        "output": 12,
         "unit": "usd_per_1m_tokens",
         "source": "OpenAI Help Center Codex rate card converted from credits to USD using 2500 credits = $100."
       },
       "metadata": {
         "originalCreditRates": {
-          "input": 62.5,
-          "cachedInput": 6.25,
-          "output": 375,
+          "input": 50,
+          "cachedInput": 5,
+          "output": 300,
           "unit": "credits_per_1m_tokens"
         },
         "creditConversion": {
@@ -59300,10 +59454,407 @@
           "dollars": 100,
           "creditsPerDollar": 25,
           "dollarsPerCredit": 0.04
+        }
+      }
+    },
+    {
+      "id": "codex-gpt-6-astra-law",
+      "label": "GPT-6 Astra Law",
+      "modelSlug": "gpt-6-astra-law",
+      "provider": "Codex",
+      "route": "codex-flexible-pricing",
+      "taskTags": [
+        "agent",
+        "codex",
+        "coding",
+        "openai"
+      ],
+      "options": {
+        "reasoning": "standard",
+        "effort": "standard",
+        "speed": "standard",
+        "speedMultiplier": 1
+      },
+      "pricing": {
+        "input": 10,
+        "cachedInput": 1,
+        "output": 50,
+        "unit": "usd_per_1m_tokens",
+        "source": "OpenAI Help Center Codex rate card converted from credits to USD using 2500 credits = $100."
+      },
+      "metadata": {
+        "originalCreditRates": {
+          "input": 250,
+          "cachedInput": 25,
+          "output": 1250,
+          "unit": "credits_per_1m_tokens"
         },
-        "preservedFromPriorRun": true,
-        "preservedAt": "2026-11-28T05:43:40.123Z",
-        "preservationReason": "codex-rate-card, codex-credit-value could not be refreshed"
+        "creditConversion": {
+          "credits": 2500,
+          "dollars": 100,
+          "creditsPerDollar": 25,
+          "dollarsPerCredit": 0.04
+        }
+      }
+    },
+    {
+      "id": "codex-gpt-6-astra",
+      "label": "GPT-6 Astra",
+      "modelSlug": "gpt-6-astra",
+      "provider": "Codex",
+      "route": "codex-flexible-pricing",
+      "taskTags": [
+        "agent",
+        "codex",
+        "coding",
+        "openai"
+      ],
+      "options": {
+        "reasoning": "standard",
+        "effort": "standard",
+        "speed": "standard",
+        "speedMultiplier": 1
+      },
+      "pricing": {
+        "input": 10,
+        "cachedInput": 1,
+        "output": 50,
+        "unit": "usd_per_1m_tokens",
+        "source": "OpenAI Help Center Codex rate card converted from credits to USD using 2500 credits = $100."
+      },
+      "metadata": {
+        "originalCreditRates": {
+          "input": 250,
+          "cachedInput": 25,
+          "output": 1250,
+          "unit": "credits_per_1m_tokens"
+        },
+        "creditConversion": {
+          "credits": 2500,
+          "dollars": 100,
+          "creditsPerDollar": 25,
+          "dollarsPerCredit": 0.04
+        }
+      }
+    },
+    {
+      "id": "codex-gpt-6-luna",
+      "label": "GPT-6 Luna",
+      "modelSlug": "gpt-6-luna",
+      "provider": "Codex",
+      "route": "codex-flexible-pricing",
+      "taskTags": [
+        "agent",
+        "codex",
+        "coding",
+        "openai"
+      ],
+      "options": {
+        "reasoning": "standard",
+        "effort": "standard",
+        "speed": "standard",
+        "speedMultiplier": 1
+      },
+      "pricing": {
+        "input": 0.1,
+        "cachedInput": 0.01,
+        "output": 0.5,
+        "unit": "usd_per_1m_tokens",
+        "source": "OpenAI Help Center Codex rate card converted from credits to USD using 2500 credits = $100."
+      },
+      "metadata": {
+        "originalCreditRates": {
+          "input": 2.5,
+          "cachedInput": 0.25,
+          "output": 12.5,
+          "unit": "credits_per_1m_tokens"
+        },
+        "creditConversion": {
+          "credits": 2500,
+          "dollars": 100,
+          "creditsPerDollar": 25,
+          "dollarsPerCredit": 0.04
+        }
+      }
+    },
+    {
+      "id": "codex-gpt-6-rosalind-research",
+      "label": "GPT-6 Rosalind Research",
+      "modelSlug": "gpt-6-rosalind-research",
+      "provider": "Codex",
+      "route": "codex-flexible-pricing",
+      "taskTags": [
+        "agent",
+        "codex",
+        "coding",
+        "openai"
+      ],
+      "options": {
+        "reasoning": "standard",
+        "effort": "standard",
+        "speed": "standard",
+        "speedMultiplier": 1
+      },
+      "pricing": {
+        "input": 10,
+        "cachedInput": 1,
+        "output": 50,
+        "unit": "usd_per_1m_tokens",
+        "source": "OpenAI Help Center Codex rate card converted from credits to USD using 2500 credits = $100."
+      },
+      "metadata": {
+        "originalCreditRates": {
+          "input": 250,
+          "cachedInput": 25,
+          "output": 1250,
+          "unit": "credits_per_1m_tokens"
+        },
+        "creditConversion": {
+          "credits": 2500,
+          "dollars": 100,
+          "creditsPerDollar": 25,
+          "dollarsPerCredit": 0.04
+        }
+      }
+    },
+    {
+      "id": "codex-gpt-6-sol",
+      "label": "GPT-6 Sol",
+      "modelSlug": "gpt-6-sol",
+      "provider": "Codex",
+      "route": "codex-flexible-pricing",
+      "taskTags": [
+        "agent",
+        "codex",
+        "coding",
+        "openai"
+      ],
+      "options": {
+        "reasoning": "standard",
+        "effort": "standard",
+        "speed": "standard",
+        "speedMultiplier": 1
+      },
+      "pricing": {
+        "input": 2,
+        "cachedInput": 0.2,
+        "output": 10,
+        "unit": "usd_per_1m_tokens",
+        "source": "OpenAI Help Center Codex rate card converted from credits to USD using 2500 credits = $100."
+      },
+      "metadata": {
+        "originalCreditRates": {
+          "input": 50,
+          "cachedInput": 5,
+          "output": 250,
+          "unit": "credits_per_1m_tokens"
+        },
+        "creditConversion": {
+          "credits": 2500,
+          "dollars": 100,
+          "creditsPerDollar": 25,
+          "dollarsPerCredit": 0.04
+        }
+      }
+    },
+    {
+      "id": "codex-gpt-6-1-sol",
+      "label": "GPT-6.1 Sol",
+      "modelSlug": "gpt-6-1-sol",
+      "provider": "Codex",
+      "route": "codex-flexible-pricing",
+      "taskTags": [
+        "agent",
+        "codex",
+        "coding",
+        "openai"
+      ],
+      "options": {
+        "reasoning": "standard",
+        "effort": "standard",
+        "speed": "standard",
+        "speedMultiplier": 1
+      },
+      "pricing": {
+        "input": 2,
+        "cachedInput": 0.1,
+        "output": 10,
+        "unit": "usd_per_1m_tokens",
+        "source": "OpenAI Help Center Codex rate card converted from credits to USD using 2500 credits = $100."
+      },
+      "metadata": {
+        "originalCreditRates": {
+          "input": 50,
+          "cachedInput": 2.5,
+          "output": 250,
+          "unit": "credits_per_1m_tokens"
+        },
+        "creditConversion": {
+          "credits": 2500,
+          "dollars": 100,
+          "creditsPerDollar": 25,
+          "dollarsPerCredit": 0.04
+        }
+      }
+    },
+    {
+      "id": "codex-gpt-6-1-terra",
+      "label": "GPT-6.1 Terra",
+      "modelSlug": "gpt-6-1-terra",
+      "provider": "Codex",
+      "route": "codex-flexible-pricing",
+      "taskTags": [
+        "agent",
+        "codex",
+        "coding",
+        "openai"
+      ],
+      "options": {
+        "reasoning": "standard",
+        "effort": "standard",
+        "speed": "standard",
+        "speedMultiplier": 1
+      },
+      "pricing": {
+        "input": 1,
+        "cachedInput": 0.05,
+        "output": 5,
+        "unit": "usd_per_1m_tokens",
+        "source": "OpenAI Help Center Codex rate card converted from credits to USD using 2500 credits = $100."
+      },
+      "metadata": {
+        "originalCreditRates": {
+          "input": 25,
+          "cachedInput": 1.25,
+          "output": 125,
+          "unit": "credits_per_1m_tokens"
+        },
+        "creditConversion": {
+          "credits": 2500,
+          "dollars": 100,
+          "creditsPerDollar": 25,
+          "dollarsPerCredit": 0.04
+        }
+      }
+    },
+    {
+      "id": "codex-gpt-6-2-astra-law",
+      "label": "GPT-6.2 Astra Law",
+      "modelSlug": "gpt-6-2-astra-law",
+      "provider": "Codex",
+      "route": "codex-flexible-pricing",
+      "taskTags": [
+        "agent",
+        "codex",
+        "coding",
+        "openai"
+      ],
+      "options": {
+        "reasoning": "standard",
+        "effort": "standard",
+        "speed": "standard",
+        "speedMultiplier": 1
+      },
+      "pricing": {
+        "input": 8,
+        "cachedInput": 0.4,
+        "output": 40,
+        "unit": "usd_per_1m_tokens",
+        "source": "OpenAI Help Center Codex rate card converted from credits to USD using 2500 credits = $100."
+      },
+      "metadata": {
+        "originalCreditRates": {
+          "input": 200,
+          "cachedInput": 10,
+          "output": 1000,
+          "unit": "credits_per_1m_tokens"
+        },
+        "creditConversion": {
+          "credits": 2500,
+          "dollars": 100,
+          "creditsPerDollar": 25,
+          "dollarsPerCredit": 0.04
+        }
+      }
+    },
+    {
+      "id": "codex-gpt-6-2-astra",
+      "label": "GPT-6.2 Astra",
+      "modelSlug": "gpt-6-2-astra",
+      "provider": "Codex",
+      "route": "codex-flexible-pricing",
+      "taskTags": [
+        "agent",
+        "codex",
+        "coding",
+        "openai"
+      ],
+      "options": {
+        "reasoning": "standard",
+        "effort": "standard",
+        "speed": "standard",
+        "speedMultiplier": 1
+      },
+      "pricing": {
+        "input": 8,
+        "cachedInput": 0.4,
+        "output": 40,
+        "unit": "usd_per_1m_tokens",
+        "source": "OpenAI Help Center Codex rate card converted from credits to USD using 2500 credits = $100."
+      },
+      "metadata": {
+        "originalCreditRates": {
+          "input": 200,
+          "cachedInput": 10,
+          "output": 1000,
+          "unit": "credits_per_1m_tokens"
+        },
+        "creditConversion": {
+          "credits": 2500,
+          "dollars": 100,
+          "creditsPerDollar": 25,
+          "dollarsPerCredit": 0.04
+        }
+      }
+    },
+    {
+      "id": "codex-gpt-6-2-sol",
+      "label": "GPT-6.2 Sol",
+      "modelSlug": "gpt-6-2-sol",
+      "provider": "Codex",
+      "route": "codex-flexible-pricing",
+      "taskTags": [
+        "agent",
+        "codex",
+        "coding",
+        "openai"
+      ],
+      "options": {
+        "reasoning": "standard",
+        "effort": "standard",
+        "speed": "standard",
+        "speedMultiplier": 1
+      },
+      "pricing": {
+        "input": 2,
+        "cachedInput": 0.1,
+        "output": 10,
+        "unit": "usd_per_1m_tokens",
+        "source": "OpenAI Help Center Codex rate card converted from credits to USD using 2500 credits = $100."
+      },
+      "metadata": {
+        "originalCreditRates": {
+          "input": 50,
+          "cachedInput": 2.5,
+          "output": 250,
+          "unit": "credits_per_1m_tokens"
+        },
+        "creditConversion": {
+          "credits": 2500,
+          "dollars": 100,
+          "creditsPerDollar": 25,
+          "dollarsPerCredit": 0.04
+        }
       }
     },
     {
@@ -59330,7 +59881,7 @@
         "output": 50,
         "cacheWrite": 12.5,
         "unit": "usd_per_1m_tokens",
-        "source": "GitHub docs models-and-pricing.yml, enriched with GitHub Models Catalog API when matched."
+        "source": "GitHub docs models-and-pricing.yml."
       },
       "metadata": {
         "releaseStatus": "GA",
@@ -59361,7 +59912,7 @@
         "output": 40,
         "cacheWrite": 10,
         "unit": "usd_per_1m_tokens",
-        "source": "GitHub docs models-and-pricing.yml, enriched with GitHub Models Catalog API when matched."
+        "source": "GitHub docs models-and-pricing.yml."
       },
       "metadata": {
         "releaseStatus": "GA",
@@ -59392,7 +59943,7 @@
         "output": 50,
         "cacheWrite": 12.5,
         "unit": "usd_per_1m_tokens",
-        "source": "GitHub docs models-and-pricing.yml, enriched with GitHub Models Catalog API when matched."
+        "source": "GitHub docs models-and-pricing.yml."
       },
       "metadata": {
         "releaseStatus": "GA",
@@ -59423,7 +59974,7 @@
         "output": 5,
         "cacheWrite": 1.25,
         "unit": "usd_per_1m_tokens",
-        "source": "GitHub docs models-and-pricing.yml, enriched with GitHub Models Catalog API when matched."
+        "source": "GitHub docs models-and-pricing.yml."
       },
       "metadata": {
         "releaseStatus": "GA",
@@ -59454,7 +60005,7 @@
         "output": 0.5,
         "cacheWrite": 0.125,
         "unit": "usd_per_1m_tokens",
-        "source": "GitHub docs models-and-pricing.yml, enriched with GitHub Models Catalog API when matched."
+        "source": "GitHub docs models-and-pricing.yml."
       },
       "metadata": {
         "releaseStatus": "GA",
@@ -59485,7 +60036,7 @@
         "output": 2.5,
         "cacheWrite": 0.625,
         "unit": "usd_per_1m_tokens",
-        "source": "GitHub docs models-and-pricing.yml, enriched with GitHub Models Catalog API when matched."
+        "source": "GitHub docs models-and-pricing.yml."
       },
       "metadata": {
         "releaseStatus": "GA",
@@ -59516,7 +60067,7 @@
         "output": 50,
         "cacheWrite": 12.5,
         "unit": "usd_per_1m_tokens",
-        "source": "GitHub docs models-and-pricing.yml, enriched with GitHub Models Catalog API when matched."
+        "source": "GitHub docs models-and-pricing.yml."
       },
       "metadata": {
         "releaseStatus": "GA",
@@ -59547,7 +60098,7 @@
         "output": 25,
         "cacheWrite": 6.25,
         "unit": "usd_per_1m_tokens",
-        "source": "GitHub docs models-and-pricing.yml, enriched with GitHub Models Catalog API when matched."
+        "source": "GitHub docs models-and-pricing.yml."
       },
       "metadata": {
         "releaseStatus": "GA",
@@ -59578,7 +60129,7 @@
         "output": 20,
         "cacheWrite": 5,
         "unit": "usd_per_1m_tokens",
-        "source": "GitHub docs models-and-pricing.yml, enriched with GitHub Models Catalog API when matched."
+        "source": "GitHub docs models-and-pricing.yml."
       },
       "metadata": {
         "releaseStatus": "GA",
@@ -59609,7 +60160,7 @@
         "output": 15,
         "cacheWrite": 3.75,
         "unit": "usd_per_1m_tokens",
-        "source": "GitHub docs models-and-pricing.yml, enriched with GitHub Models Catalog API when matched."
+        "source": "GitHub docs models-and-pricing.yml."
       },
       "metadata": {
         "releaseStatus": "GA",
@@ -59640,7 +60191,7 @@
         "output": 15,
         "cacheWrite": 3.75,
         "unit": "usd_per_1m_tokens",
-        "source": "GitHub docs models-and-pricing.yml, enriched with GitHub Models Catalog API when matched."
+        "source": "GitHub docs models-and-pricing.yml."
       },
       "metadata": {
         "releaseStatus": "GA",
@@ -59671,7 +60222,7 @@
         "output": 10,
         "cacheWrite": 2.5,
         "unit": "usd_per_1m_tokens",
-        "source": "GitHub docs models-and-pricing.yml, enriched with GitHub Models Catalog API when matched."
+        "source": "GitHub docs models-and-pricing.yml."
       },
       "metadata": {
         "releaseStatus": "GA",
@@ -59702,7 +60253,7 @@
         "output": 10,
         "cacheWrite": 2.5,
         "unit": "usd_per_1m_tokens",
-        "source": "GitHub docs models-and-pricing.yml, enriched with GitHub Models Catalog API when matched."
+        "source": "GitHub docs models-and-pricing.yml."
       },
       "metadata": {
         "releaseStatus": "GA",
@@ -59732,7 +60283,7 @@
         "cachedInput": 0.075,
         "output": 3.75,
         "unit": "usd_per_1m_tokens",
-        "source": "GitHub docs models-and-pricing.yml, enriched with GitHub Models Catalog API when matched."
+        "source": "GitHub docs models-and-pricing.yml."
       },
       "metadata": {
         "releaseStatus": "GA",
@@ -59762,7 +60313,7 @@
         "cachedInput": 0.1,
         "output": 10,
         "unit": "usd_per_1m_tokens",
-        "source": "GitHub docs models-and-pricing.yml, enriched with GitHub Models Catalog API when matched."
+        "source": "GitHub docs models-and-pricing.yml."
       },
       "metadata": {
         "releaseStatus": "GA",
@@ -59792,7 +60343,7 @@
         "cachedInput": 0.1,
         "output": 10,
         "unit": "usd_per_1m_tokens",
-        "source": "GitHub docs models-and-pricing.yml, enriched with GitHub Models Catalog API when matched."
+        "source": "GitHub docs models-and-pricing.yml."
       },
       "metadata": {
         "releaseStatus": "GA",
@@ -59822,7 +60373,7 @@
         "cachedInput": 0.075,
         "output": 7.5,
         "unit": "usd_per_1m_tokens",
-        "source": "GitHub docs models-and-pricing.yml, enriched with GitHub Models Catalog API when matched."
+        "source": "GitHub docs models-and-pricing.yml."
       },
       "metadata": {
         "releaseStatus": "GA",
@@ -59852,7 +60403,7 @@
         "cachedInput": 0.15,
         "output": 15,
         "unit": "usd_per_1m_tokens",
-        "source": "GitHub docs models-and-pricing.yml, enriched with GitHub Models Catalog API when matched."
+        "source": "GitHub docs models-and-pricing.yml."
       },
       "metadata": {
         "releaseStatus": "GA",
@@ -59882,7 +60433,7 @@
         "cachedInput": 0.175,
         "output": 14,
         "unit": "usd_per_1m_tokens",
-        "source": "GitHub docs models-and-pricing.yml, enriched with GitHub Models Catalog API when matched."
+        "source": "GitHub docs models-and-pricing.yml."
       },
       "metadata": {
         "releaseStatus": "GA",
@@ -59912,7 +60463,7 @@
         "cachedInput": 0.02,
         "output": 1.25,
         "unit": "usd_per_1m_tokens",
-        "source": "GitHub docs models-and-pricing.yml, enriched with GitHub Models Catalog API when matched."
+        "source": "GitHub docs models-and-pricing.yml."
       },
       "metadata": {
         "releaseStatus": "GA",
@@ -59943,7 +60494,7 @@
         "output": 1.2,
         "cacheWrite": 0.25,
         "unit": "usd_per_1m_tokens",
-        "source": "GitHub docs models-and-pricing.yml, enriched with GitHub Models Catalog API when matched."
+        "source": "GitHub docs models-and-pricing.yml."
       },
       "metadata": {
         "releaseStatus": "GA",
@@ -59974,7 +60525,7 @@
         "output": 1.8,
         "cacheWrite": 0.5,
         "unit": "usd_per_1m_tokens",
-        "source": "GitHub docs models-and-pricing.yml, enriched with GitHub Models Catalog API when matched."
+        "source": "GitHub docs models-and-pricing.yml."
       },
       "metadata": {
         "releaseStatus": "GA",
@@ -60005,7 +60556,7 @@
         "output": 20,
         "cacheWrite": 5,
         "unit": "usd_per_1m_tokens",
-        "source": "GitHub docs models-and-pricing.yml, enriched with GitHub Models Catalog API when matched."
+        "source": "GitHub docs models-and-pricing.yml."
       },
       "metadata": {
         "releaseStatus": "GA",
@@ -60036,7 +60587,7 @@
         "output": 30,
         "cacheWrite": 10,
         "unit": "usd_per_1m_tokens",
-        "source": "GitHub docs models-and-pricing.yml, enriched with GitHub Models Catalog API when matched."
+        "source": "GitHub docs models-and-pricing.yml."
       },
       "metadata": {
         "releaseStatus": "GA",
@@ -60067,7 +60618,7 @@
         "output": 50,
         "cacheWrite": 12.5,
         "unit": "usd_per_1m_tokens",
-        "source": "GitHub docs models-and-pricing.yml, enriched with GitHub Models Catalog API when matched."
+        "source": "GitHub docs models-and-pricing.yml."
       },
       "metadata": {
         "releaseStatus": "GA",
@@ -60098,7 +60649,7 @@
         "output": 75,
         "cacheWrite": 25,
         "unit": "usd_per_1m_tokens",
-        "source": "GitHub docs models-and-pricing.yml, enriched with GitHub Models Catalog API when matched."
+        "source": "GitHub docs models-and-pricing.yml."
       },
       "metadata": {
         "releaseStatus": "GA",
@@ -60129,7 +60680,7 @@
         "output": 0.5,
         "cacheWrite": 0.125,
         "unit": "usd_per_1m_tokens",
-        "source": "GitHub docs models-and-pricing.yml, enriched with GitHub Models Catalog API when matched."
+        "source": "GitHub docs models-and-pricing.yml."
       },
       "metadata": {
         "releaseStatus": "GA",
@@ -60160,7 +60711,7 @@
         "output": 0.75,
         "cacheWrite": 0.25,
         "unit": "usd_per_1m_tokens",
-        "source": "GitHub docs models-and-pricing.yml, enriched with GitHub Models Catalog API when matched."
+        "source": "GitHub docs models-and-pricing.yml."
       },
       "metadata": {
         "releaseStatus": "GA",
@@ -60191,7 +60742,7 @@
         "output": 10,
         "cacheWrite": 2.5,
         "unit": "usd_per_1m_tokens",
-        "source": "GitHub docs models-and-pricing.yml, enriched with GitHub Models Catalog API when matched."
+        "source": "GitHub docs models-and-pricing.yml."
       },
       "metadata": {
         "releaseStatus": "GA",
@@ -60222,7 +60773,7 @@
         "output": 15,
         "cacheWrite": 5,
         "unit": "usd_per_1m_tokens",
-        "source": "GitHub docs models-and-pricing.yml, enriched with GitHub Models Catalog API when matched."
+        "source": "GitHub docs models-and-pricing.yml."
       },
       "metadata": {
         "releaseStatus": "GA",
@@ -60253,7 +60804,7 @@
         "output": 10,
         "cacheWrite": 2.5,
         "unit": "usd_per_1m_tokens",
-        "source": "GitHub docs models-and-pricing.yml, enriched with GitHub Models Catalog API when matched."
+        "source": "GitHub docs models-and-pricing.yml."
       },
       "metadata": {
         "releaseStatus": "GA",
@@ -60284,7 +60835,7 @@
         "output": 15,
         "cacheWrite": 5,
         "unit": "usd_per_1m_tokens",
-        "source": "GitHub docs models-and-pricing.yml, enriched with GitHub Models Catalog API when matched."
+        "source": "GitHub docs models-and-pricing.yml."
       },
       "metadata": {
         "releaseStatus": "GA",
@@ -60315,7 +60866,7 @@
         "output": 5,
         "cacheWrite": 1.25,
         "unit": "usd_per_1m_tokens",
-        "source": "GitHub docs models-and-pricing.yml, enriched with GitHub Models Catalog API when matched."
+        "source": "GitHub docs models-and-pricing.yml."
       },
       "metadata": {
         "releaseStatus": "GA",
@@ -60346,7 +60897,7 @@
         "output": 7.5,
         "cacheWrite": 2.5,
         "unit": "usd_per_1m_tokens",
-        "source": "GitHub docs models-and-pricing.yml, enriched with GitHub Models Catalog API when matched."
+        "source": "GitHub docs models-and-pricing.yml."
       },
       "metadata": {
         "releaseStatus": "GA",
@@ -60377,7 +60928,7 @@
         "output": 40,
         "cacheWrite": 10,
         "unit": "usd_per_1m_tokens",
-        "source": "GitHub docs models-and-pricing.yml, enriched with GitHub Models Catalog API when matched."
+        "source": "GitHub docs models-and-pricing.yml."
       },
       "metadata": {
         "releaseStatus": "GA",
@@ -60408,7 +60959,7 @@
         "output": 60,
         "cacheWrite": 20,
         "unit": "usd_per_1m_tokens",
-        "source": "GitHub docs models-and-pricing.yml, enriched with GitHub Models Catalog API when matched."
+        "source": "GitHub docs models-and-pricing.yml."
       },
       "metadata": {
         "releaseStatus": "GA",
@@ -60439,7 +60990,7 @@
         "output": 10,
         "cacheWrite": 2.5,
         "unit": "usd_per_1m_tokens",
-        "source": "GitHub docs models-and-pricing.yml, enriched with GitHub Models Catalog API when matched."
+        "source": "GitHub docs models-and-pricing.yml."
       },
       "metadata": {
         "releaseStatus": "GA",
@@ -60470,7 +61021,7 @@
         "output": 15,
         "cacheWrite": 5,
         "unit": "usd_per_1m_tokens",
-        "source": "GitHub docs models-and-pricing.yml, enriched with GitHub Models Catalog API when matched."
+        "source": "GitHub docs models-and-pricing.yml."
       },
       "metadata": {
         "releaseStatus": "GA",
@@ -60500,7 +61051,7 @@
         "cachedInput": 0.5,
         "output": 6,
         "unit": "usd_per_1m_tokens",
-        "source": "GitHub docs models-and-pricing.yml, enriched with GitHub Models Catalog API when matched."
+        "source": "GitHub docs models-and-pricing.yml."
       },
       "metadata": {
         "releaseStatus": "GA",
@@ -60530,7 +61081,7 @@
         "cachedInput": 1,
         "output": 12,
         "unit": "usd_per_1m_tokens",
-        "source": "GitHub docs models-and-pricing.yml, enriched with GitHub Models Catalog API when matched."
+        "source": "GitHub docs models-and-pricing.yml."
       },
       "metadata": {
         "releaseStatus": "GA",
@@ -60560,7 +61111,7 @@
         "cachedInput": 0.5,
         "output": 6,
         "unit": "usd_per_1m_tokens",
-        "source": "GitHub docs models-and-pricing.yml, enriched with GitHub Models Catalog API when matched."
+        "source": "GitHub docs models-and-pricing.yml."
       },
       "metadata": {
         "releaseStatus": "GA",
@@ -60590,7 +61141,7 @@
         "cachedInput": 1,
         "output": 12,
         "unit": "usd_per_1m_tokens",
-        "source": "GitHub docs models-and-pricing.yml, enriched with GitHub Models Catalog API when matched."
+        "source": "GitHub docs models-and-pricing.yml."
       },
       "metadata": {
         "releaseStatus": "GA",
@@ -60620,7 +61171,7 @@
         "cachedInput": 0.5,
         "output": 6,
         "unit": "usd_per_1m_tokens",
-        "source": "GitHub docs models-and-pricing.yml, enriched with GitHub Models Catalog API when matched."
+        "source": "GitHub docs models-and-pricing.yml."
       },
       "metadata": {
         "releaseStatus": "GA",
@@ -60650,7 +61201,7 @@
         "cachedInput": 1,
         "output": 12,
         "unit": "usd_per_1m_tokens",
-        "source": "GitHub docs models-and-pricing.yml, enriched with GitHub Models Catalog API when matched."
+        "source": "GitHub docs models-and-pricing.yml."
       },
       "metadata": {
         "releaseStatus": "GA",
@@ -60680,7 +61231,7 @@
         "cachedInput": 0.3,
         "output": 15,
         "unit": "usd_per_1m_tokens",
-        "source": "GitHub docs models-and-pricing.yml, enriched with GitHub Models Catalog API when matched."
+        "source": "GitHub docs models-and-pricing.yml."
       },
       "metadata": {
         "releaseStatus": "GA",
@@ -60710,7 +61261,7 @@
         "cachedInput": 0.005,
         "output": 0.25,
         "unit": "usd_per_1m_tokens",
-        "source": "GitHub docs models-and-pricing.yml, enriched with GitHub Models Catalog API when matched."
+        "source": "GitHub docs models-and-pricing.yml."
       },
       "metadata": {
         "releaseStatus": "GA",
@@ -60740,7 +61291,7 @@
         "cachedInput": 0.025,
         "output": 2.5,
         "unit": "usd_per_1m_tokens",
-        "source": "GitHub docs models-and-pricing.yml, enriched with GitHub Models Catalog API when matched."
+        "source": "GitHub docs models-and-pricing.yml."
       },
       "metadata": {
         "releaseStatus": "GA",
@@ -60770,7 +61321,7 @@
         "cachedInput": 0.02,
         "output": 1.2,
         "unit": "usd_per_1m_tokens",
-        "source": "GitHub docs models-and-pricing.yml, enriched with GitHub Models Catalog API when matched."
+        "source": "GitHub docs models-and-pricing.yml."
       },
       "metadata": {
         "releaseStatus": "GA",

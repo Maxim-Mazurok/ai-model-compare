@@ -129,6 +129,9 @@ function buildVariantsWithPreservation(sources, previousRouteConfig) {
   ];
 
   return groups.flatMap((group) => {
+    if (args.strict && group.variants.length === 0) {
+      throw new Error(`${group.id}: no usable pricing routes were generated.`);
+    }
     const failed = group.sourceIds.some((sourceId) => sourceStatus(sourceId) === "error");
     if (group.variants.length > 0 || !failed) return group.variants;
     return preserveExistingVariants(group, previousRouteConfig);

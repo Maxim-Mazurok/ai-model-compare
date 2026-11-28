@@ -35,7 +35,9 @@ The route updater fetches rates on every invocation and rewrites the full route 
 
 Progress is printed while each source is fetched, including Azure page counts and retry/backoff messages for 429, 5xx, and network failures. Tune retry behavior with `--max-retries`, `--retry-base-ms`, and `--max-retry-delay-ms`; use `--quiet` to suppress progress logs.
 
-If a source fails and an older `config/model-routes.json` exists, the updater preserves the previous variants for that public source instead of deleting them from the generated file.
+The GitHub Actions refresh uses `--strict`. A failed pricing source or a source with zero usable routes stops the workflow before it commits data or triggers a Pages deployment.
+
+In local runs without `--strict`, if a source fails and an older `config/model-routes.json` exists, the updater preserves the previous variants for that public source instead of deleting them from the generated file.
 
 Optional updater env vars:
 

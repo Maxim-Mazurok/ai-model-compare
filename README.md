@@ -27,7 +27,6 @@ Commit both `config/model-routes.json` and `public/data/models.json`.
 
 The route updater fetches rates on every invocation and rewrites the full route file. It uses:
 
-- GitHub Models Catalog API
 - GitHub Copilot `models-and-pricing.yml`
 - Anthropic Claude pricing markdown
 - Azure Retail Prices API, filtered to Foundry Models Global Standard PAYG token rates
@@ -40,7 +39,6 @@ If a source fails and an older `config/model-routes.json` exists, the updater pr
 
 Optional updater env vars:
 
-- `GITHUB_TOKEN`: raises GitHub catalog/API rate limits. If unset, the updater tries `gh auth token` before unauthenticated GitHub requests.
 - `ARTIFICIAL_ANALYSIS_API_KEY`: required to build current Artificial Analysis benchmark data. The builder combines the API response with the public models manifest for Intelligence Index scores and reported per-task costs. It always fetches live data and fails rather than silently publishing stale benchmarks. For an explicitly offline or degraded run only, pass `--allow-stale-aa` to use the local cache or previous static payload.
 
 ## Provider Overlays

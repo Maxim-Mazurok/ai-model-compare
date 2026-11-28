@@ -1,13 +1,10 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { execFile } from "node:child_process";
-import { promisify } from "node:util";
 import dotenv from "dotenv";
 import YAML from "yaml";
 import { chromium } from "playwright";
 
-const execFileAsync = promisify(execFile);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, "..");
 
@@ -15,11 +12,10 @@ dotenv.config({ path: path.join(rootDir, ".env"), quiet: true });
 dotenv.config({ path: path.join(rootDir, ".env.local"), override: true, quiet: true });
 
 const DEFAULT_OUTPUT_PATH = path.join(rootDir, "config", "model-routes.json");
-const GITHUB_MODELS_CATALOG_URL = "https://models.github.ai/catalog/models";
 const GITHUB_COPILOT_PRICING_URL =
   "https://raw.githubusercontent.com/github/docs/main/data/tables/copilot/models-and-pricing.yml";
 const CLAUDE_PRICING_URL = "https://platform.claude.com/docs/en/about-claude/pricing.md";
-const CODEX_RATE_CARD_URL = "https://help.openai.com/en/articles/20001106-codex-rate-card";
+const CODEX_RATE_CARD_URL = "https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing";
 const CODEX_CREDIT_VALUE_URL =
   "https://help.openai.com/en/articles/20001147-codex-credits-for-students-terms-of-service";
 const AZURE_RETAIL_PRICES_URL = "https://prices.azure.com/api/retail/prices";
@@ -82,9 +78,8 @@ async function main() {
 }
 
 async function loadAllSources() {
-  const [githubCatalog, githubPricing, claudePricing, codexPricing, codexCreditValue, azureMeters] =
+  const [githubPricing, claudePricing, codexPricing, codexCreditValue, azureMeters] =
     await Promise.all([
-      withSource("github-models-catalog", GITHUB_MODELS_CATALOG_URL, fetchGithubCatalog),
       withSource("github-copilot-pricing", GITHUB_COPILOT_PRICING_URL, fetchGithubCopilotPricing),
       withSource("claude-pricing", CLAUDE_PRICING_URL, fetchClaudePricing),
       withSource("codex-rate-card", CODEX_RATE_CARD_URL, fetchCodexPricing),
@@ -93,7 +88,6 @@ async function loadAllSources() {
     ]);
 
   return {
-    githubCatalog,
     githubPricing,
     claudePricing,
     codexPricing,
@@ -108,7 +102,7 @@ function buildVariantsWithPreservation(sources, previousRouteConfig) {
       id: "github-copilot-pricing",
       label: "GitHub Copilot",
       sourceIds: ["github-copilot-pricing"],
-      variants: buildGithubCopilotVariants(sources.githubPricing ?? [], sources.githubCatalog ?? []),
+      variants: buildGithubCopilotVariants(sources.githubPricing ?? []),
       preserve: (variant) => variant.route === "github-copilot"
     },
     {
@@ -211,47 +205,8 @@ async function readOptionalJson(filePath) {
   }
 }
 
-async function fetchGithubCatalog() {
-  const baseHeaders = {
-    Accept: "application/vnd.github+json",
-    "X-GitHub-Api-Version": "2026-03-10"
-  };
-  const githubAuth = await getGithubAuth();
-  const attempts = githubAuth
-    ? [
-        { ...baseHeaders, Authorization: `Bearer ${githubAuth.token}` },
-        { ...baseHeaders, Authorization: `token ${githubAuth.token}` },
-        baseHeaders
-      ]
-    : [baseHeaders];
-  if (githubAuth) log(`GitHub catalog using token from ${githubAuth.source}`);
-
-  let lastError = null;
-  let json = null;
-  for (const [index, headers] of attempts.entries()) {
-    const authMode = headers.Authorization ? headers.Authorization.split(" ")[0] : "none";
-    log(`GitHub catalog attempt ${index + 1}/${attempts.length} using auth=${authMode}`);
-    try {
-      json = await fetchJson(GITHUB_MODELS_CATALOG_URL, {
-        headers,
-        label: `GitHub Models Catalog auth=${authMode}`
-      });
-      break;
-    } catch (error) {
-      lastError = error;
-      log(`GitHub catalog auth=${authMode} failed: ${error instanceof Error ? error.message : String(error)}`);
-    }
-  }
-  if (!json) throw lastError;
-  if (!Array.isArray(json)) {
-    throw new Error("Expected the GitHub Models Catalog API to return an array.");
-  }
-  return json;
-}
-
 async function fetchGithubCopilotPricing() {
   const text = await fetchText(GITHUB_COPILOT_PRICING_URL, {
-    headers: githubHeaders(),
     label: "GitHub Copilot pricing YAML"
   });
   const rows = YAML.parse(text);
@@ -263,100 +218,83 @@ async function fetchGithubCopilotPricing() {
 
 async function fetchClaudePricing() {
   const text = await fetchText(CLAUDE_PRICING_URL, { label: "Claude pricing markdown" });
-  const table = parseMarkdownTable(text, ["Model", "Base Input Tokens", "Cache Hits & Refreshes"]);
+  const table = parseMarkdownTable(text, ["model", "base input tokens", "cache hits and refreshes", "output tokens"]);
   return table
+    .filter((row) => !/\(for prompts over /i.test(row.model))
     .map((row) => ({
-      model: stripMarkdown(row.Model),
-      input: parseMoneyPerMillion(row["Base Input Tokens"]),
-      cachedInput: parseMoneyPerMillion(row["Cache Hits & Refreshes"]),
-      output: parseMoneyPerMillion(row["Output Tokens"]),
-      cacheWrite5m: parseMoneyPerMillion(row["5m Cache Writes"]),
-      cacheWrite1h: parseMoneyPerMillion(row["1h Cache Writes"])
+      model: stripMarkdown(row.model),
+      input: parseMoneyPerMillion(row["base input tokens"]),
+      cachedInput: parseMoneyPerMillion(row["cache hits and refreshes"]),
+      output: parseMoneyPerMillion(row["output tokens"]),
+      cacheWrite5m: parseMoneyPerMillion(row["5m cache writes"]),
+      cacheWrite1h: parseMoneyPerMillion(row["1h cache writes"])
     }))
     .filter((row) => row.model && row.input !== null && row.output !== null)
-    .filter((row) => args.includeDeprecated || !/(deprecated|retired)/i.test(row.model));
+    .filter((row) => args.includeDeprecated || !/(deprecated|retired)/i.test(row.model))
+    .map((row) => ({ ...row, model: row.model.replace(/ \((?:limited availability|for prompts up to [^)]+)\)$/i, "") }));
 }
 
 async function fetchCodexPricing() {
-  log("Launching headless browser for Codex rate card");
+  const html = await fetchText(CODEX_RATE_CARD_URL, { label: "Codex rate-card HTML" });
   const browser = await chromium.launch({ headless: true });
   try {
-    const page = await browser.newPage({
-      userAgent:
-        "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36"
-    });
-    log("Loading Codex rate-card page");
-    await page.goto(CODEX_RATE_CARD_URL, { waitUntil: "domcontentloaded", timeout: 60_000 });
-    await page.waitForSelector("table", { timeout: 20_000 });
-    log("Extracting Codex rate-card tables from browser DOM");
-    const tables = await page.evaluate(() =>
-      [...document.querySelectorAll("table")].map((table) =>
-        [...table.rows].map((row) => [...row.cells].map((cell) => cell.innerText.trim()))
-      )
-    );
-    const tokenTable = tables.find((table) => {
-      const header = table[0] ?? [];
-      return (
-        header.includes("Model") &&
-        header.includes("Input tokens") &&
-        header.includes("Cached input tokens") &&
-        header.includes("Output tokens")
-      );
-    });
-    if (!tokenTable) {
-      throw new Error("Could not find the token-based Codex rate-card table.");
-    }
-
-    const [header, ...rows] = tokenTable;
-    return rows
-      .map((cells) => Object.fromEntries(header.map((key, index) => [key, cells[index] ?? ""])))
+    const page = await browser.newPage();
+    const rows = await page.evaluate((html) => {
+      const document = new DOMParser().parseFromString(html, "text/html");
+      let inCodexSection = false;
+      for (const element of document.querySelectorAll("h1, h2, table")) {
+        if (element.tagName !== "TABLE") {
+          inCodexSection = element.textContent.trim() === "ChatGPT Work and Codex";
+          continue;
+        }
+        if (!inCodexSection) continue;
+        const rows = Array.from(element.rows, (row) =>
+          Array.from(row.cells, (cell) => cell.textContent.trim())
+        );
+        const headers = rows[0]?.map((value) => value.toLowerCase().replace(/\s*\(credits per 1m\)$/, ""));
+        if (["model", "input tokens", "cached input tokens", "output tokens"].every((key) => headers?.includes(key))) {
+          return rows.slice(1).map((cells) => Object.fromEntries(headers.map((key, index) => [key, cells[index]])));
+        }
+      }
+      return [];
+    }, html);
+    const pricing = rows
       .map((row) => ({
-        model: row.Model,
-        input: parseCredits(row["Input tokens"]),
-        cachedInput: parseCredits(row["Cached input tokens"]),
-        output: parseCredits(row["Output tokens"])
+        model: row.model?.replace(/\s+[*†‡]+$/, ""),
+        input: parseCredits(row["input tokens"]),
+        cachedInput: parseCredits(row["cached input tokens"]),
+        output: parseCredits(row["output tokens"])
       }))
       .filter((row) => row.model && row.input !== null && row.output !== null)
       .filter((row) => !/(image|research preview)/i.test(row.model));
+    if (!pricing.length) throw new Error("Could not find model prices in the ChatGPT Work and Codex credit table.");
+    return pricing;
   } finally {
     await browser.close();
   }
 }
 
 async function fetchCodexCreditValue() {
-  log("Launching headless browser for Codex credit value");
-  const browser = await chromium.launch({ headless: true });
-  try {
-    const page = await browser.newPage({
-      userAgent:
-        "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36"
-    });
-    log("Loading Codex credit-value page");
-    await page.goto(CODEX_CREDIT_VALUE_URL, { waitUntil: "domcontentloaded", timeout: 60_000 });
-    await page.waitForLoadState("networkidle", { timeout: 5_000 }).catch(() => {});
-    const text = await page.evaluate(() => document.body.innerText);
-    const match = text.match(/(\d[\d,]*)\s+credits,?\s+which\s+is\s+equivalent\s+to\s+\$(\d+(?:\.\d+)?)/i);
-    if (!match) {
-      throw new Error("Could not find a credits-to-dollar equivalence statement.");
-    }
-
-    const credits = Number(match[1].replace(/,/g, ""));
-    const dollars = Number(match[2]);
-    if (!Number.isFinite(credits) || !Number.isFinite(dollars) || credits <= 0 || dollars <= 0) {
-      throw new Error(`Invalid credits-to-dollar values: ${match[0]}`);
-    }
-
-    const creditsPerDollar = credits / dollars;
-    log(`Codex credit conversion: ${credits} credits = $${dollars} (${creditsPerDollar} credits/$)`);
-    return {
-      credits,
-      dollars,
-      creditsPerDollar,
-      dollarsPerCredit: dollars / credits
-    };
-  } finally {
-    await browser.close();
+  const text = await fetchText(CODEX_CREDIT_VALUE_URL, { label: "Codex credit-value HTML" });
+  const match = text.match(/(\d[\d,]*)\s+credits,?\s+which\s+is\s+equivalent\s+to\s+\$(\d+(?:\.\d+)?)/i);
+  if (!match) {
+    throw new Error("Could not find a credits-to-dollar equivalence statement.");
   }
+
+  const credits = Number(match[1].replace(/,/g, ""));
+  const dollars = Number(match[2]);
+  if (!Number.isFinite(credits) || !Number.isFinite(dollars) || credits <= 0 || dollars <= 0) {
+    throw new Error(`Invalid credits-to-dollar values: ${match[0]}`);
+  }
+
+  const creditsPerDollar = credits / dollars;
+  log(`Codex credit conversion: ${credits} credits = $${dollars} (${creditsPerDollar} credits/$)`);
+  return {
+    credits,
+    dollars,
+    creditsPerDollar,
+    dollarsPerCredit: dollars / credits
+  };
 }
 
 async function fetchAzureFoundryMeters() {
@@ -384,28 +322,24 @@ async function fetchAzureFoundryMeters() {
   return filtered;
 }
 
-function buildGithubCopilotVariants(rows, catalog) {
-  const catalogByName = buildCatalogIndex(catalog);
+function buildGithubCopilotVariants(rows) {
   return rows
     .map((row) => {
       const model = cleanModelName(row.model);
-      const catalogModel = catalogByName.get(canonicalKey(model)) ?? null;
       return createVariant({
         sourceKey: `github-copilot-${row.provider}-${model}`,
         label: model,
-        modelSlug: slugify(catalogModel?.id ?? model),
+        modelSlug: slugify(model),
         provider: "GitHub Copilot",
         route: "github-copilot",
         taskTags: compact([
           "copilot",
           "coding",
           row.provider,
-          row.category && slugify(row.category),
-          catalogModel?.registry,
-          ...(catalogModel?.capabilities ?? [])
+          row.category && slugify(row.category)
         ]),
         options: {
-          reasoning: reasoningFor(model, catalogModel?.capabilities),
+          reasoning: reasoningFor(model),
           effort: effortFor(row.category),
           speed: "subscription",
           speedMultiplier: 1
@@ -416,15 +350,11 @@ function buildGithubCopilotVariants(rows, catalog) {
           output: parseMoney(row.output),
           cacheWrite: parseMoney(row.cache_write),
           unit: "usd_per_1m_tokens",
-          source: "GitHub docs models-and-pricing.yml, enriched with GitHub Models Catalog API when matched."
+          source: "GitHub docs models-and-pricing.yml."
         },
         metadata: {
           releaseStatus: row.release_status ?? null,
-          category: row.category ?? null,
-          githubModelsCatalogId: catalogModel?.id ?? null,
-          githubModelsCatalogUrl: catalogModel?.html_url ?? null,
-          contextWindow: catalogModel?.limits?.max_input_tokens ?? null,
-          maxOutputTokens: catalogModel?.limits?.max_output_tokens ?? null
+          category: row.category ?? null
         }
       });
     })
@@ -687,16 +617,6 @@ function compactMeter(meter) {
   };
 }
 
-function buildCatalogIndex(catalog) {
-  const index = new Map();
-  for (const model of catalog) {
-    for (const key of [model.name, model.id, model.id?.split("/").at(-1)]) {
-      if (key) index.set(canonicalKey(cleanModelName(key)), model);
-    }
-  }
-  return index;
-}
-
 function createVariant({
   sourceKey,
   label,
@@ -766,7 +686,7 @@ function parseMarkdownTable(markdown, requiredHeaders) {
   for (let index = 0; index < lines.length; index += 1) {
     const line = lines[index];
     if (!line.trim().startsWith("|")) continue;
-    const header = splitMarkdownRow(line);
+    const header = splitMarkdownRow(line).map((cell) => cell.toLowerCase().replace(/&/g, "and"));
     if (!requiredHeaders.every((required) => header.includes(required))) continue;
     const rows = [];
     for (let rowIndex = index + 2; rowIndex < lines.length; rowIndex += 1) {
@@ -892,21 +812,6 @@ function retryHeaderDelayMs(response) {
 
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
-}
-
-function githubHeaders() {
-  return {};
-}
-
-async function getGithubAuth() {
-  if (process.env.GITHUB_TOKEN) return { token: process.env.GITHUB_TOKEN, source: "GITHUB_TOKEN" };
-  try {
-    const { stdout } = await execFileAsync("gh", ["auth", "token"], { timeout: 3000 });
-    const token = stdout.trim();
-    return token ? { token, source: "gh auth token" } : null;
-  } catch {
-    return null;
-  }
 }
 
 function parseMoney(value) {
